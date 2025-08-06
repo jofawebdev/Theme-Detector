@@ -1,0 +1,146 @@
+{% extends 'detector/base.html' %}
+
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero bg-gradient py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                Uncover Website Secrets
+            </h1>
+            <p class="lead mb-4">Discover the underlying technologies of any website with our powerful detection engine.</p>
+
+            <div class="hero-illustration mb-4">
+                <img src="{% static 'img/favicon.png' %}" alt="Website Scanner" class="img-fluid" width="500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Scanner Card -->
+    <section class="scanner-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card scanner-card shadow-lg bordr-0">
+                        <div class="card-header bg-white py-4">
+                            <div class="scanner-icon mx-auto mb-3">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <h2 class="text-center mb-0">Website Scanner</h2>
+                        </div>
+
+                        <div class="card-body px-4 px-md-5 py-5">
+                            <form method="post" class="scan-form">
+                                {% csrf_token %}
+                                <div class="mb-4">
+                                    <label class="form-label fw-medium">
+                                        Enter Website URL
+                                    </label>
+
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="bi bi-globe"></i>
+                                        </span>
+                                        {{ form.url }}
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 scan-btn">
+                                    <i class="bi bi-search me-2"></i>
+                                    Scan Website
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">How It Works</h2>
+                <p class="text-muted">
+                    Our advanced detection system analyzes websites to uncover their technologies
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4 bg-danger text-white">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-layers display-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">CMS Detection</h3>
+                        <p class="mb-0">Identifies CMS platforms like WordPress, Shopify, Joomla, and WooComerce</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 bg-primary text-white">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-palette display-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Theme Identification</h3>
+                        <p class="mb-0">
+                            Reveals the active theme and its provider with version information
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 bg-dark text-white">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-puzzle display-4"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Plugin Detection</h3>
+                        <p class="mb-0">Discovers installed plugins and extensions with detailed insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats bg-light py-5">
+        <div class="container">
+            <h2 class="display-5 text-center mb-4 text-primary fw-bold">LATEST SCAN STATISTICS</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="stat-card p-3">
+                        <h3 class="stat-value">100K+</h3>
+                        <p class="stat-label">Websites Analyzed</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-card p-3">
+                        <h3 class="stat-value">95%</h3>
+                        <p class="stat-label">Accuracy Rate</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-card p-3">
+                        <h3 class="stat-value">500+</h3>
+                        <p class="stat-label">Themes Detected</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-card p-3">
+                        <h3 class="stat-value">10K+</h3>
+                        <p class="stat-label">Plugins Identified</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

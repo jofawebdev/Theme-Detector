@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Website Theme Detector</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Font Awesome Icons (CDN) -->
+        <link rel="stylesheet" 
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+            integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+            crossorigin="anonymous" 
+            referrerpolicy="no-referrer" />
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+        <!-- Favicon (optional) -->
+        <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    </head>
+
+    <body class="d-flex flex-column min-vh-100">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container">
+                <!-- Brand Logo -->
+                <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+                    <i class="bi bi-palette me-2"></i>ThemeDetector
+                </a>
+
+                <!-- Mobile Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'home' %}">Home</a>
+                        </li>
+                        
+                        <!-- Add user authentication links -->
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'profile' %}">
+                                    <i class="fas fa-user-astronaut"></i> Profile
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'logout' %}">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'login' %}">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'register' %}">
+                                    <i class="fas fa-user-plus"></i> Register
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+
+                    <!-- Right-aligned items -->
+                    <div class="d-flex">
+                        <a href="#" class="btn btn-outline-light me-2">API</a>
+                        <a href="#" class="btn btn-warning">Donate</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Container -->
+        <main class="flex-grow-1 py-4">
+            <div class="container my-4">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-4 mt-auto">
+            <div class="container">
+                <div class="row">
+                    <!-- Brand Info -->
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <h5>ThemeDetector</h5>
+                        <p class="small">
+                            Detect WordPress themes and plugins with our advanced scanning technology.
+                        </p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-md-2 mb-4 mb-md-0">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
+
+                            <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+
+                            <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="col-md-2 mb-4 mb-md-0">
+                        <h5>Resources</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-white text-decoration-none">API DOCS</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Blog</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Developer Tools</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact / Newsletter -->
+                    <div class="col-md-4">
+                        <h5>Stay Updated</h5>
+                        <form class="mb-3">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your Email" aria-label="Email">
+                                <button class="btn btn-primary" type="submit">Subscribe</button>
+                            </div>
+                        </form>
+
+                        <div class="social-links">
+                            <a href="#" class="text-white me-2">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+                            <a href="#" class="text-white me-2">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="#" class="text-white me-2">
+                                <i class="bi bi-discord"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <hr class="mt-4 mb-3">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                        <small>
+                            &copy;{% now "Y" %} ThemeDetector. All rights reserved.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6 text-center text-md-end">
+                        <small>
+                            Made with <i class="bi bi-heart-fill text-danger"></i> for web developers
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Bootstrap JS Bundle -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+        <!-- Custom JS (optional) -->
+        <script src="{% static 'js/main.js' %}" defer></script>
+
+
+    </body>
+</html>
