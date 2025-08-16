@@ -2,11 +2,14 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
-from .views import home, results, RegisterView, LoginView, logout_view, profile 
+from .views import home, results, RegisterView, LoginView, logout_view, profile, about
 
 urlpatterns = [
     # Home Theme Detector view: Single endpoint handling both form display (GET) and scan results (POST)
     path('', home, name='home'),
+
+    # About page view
+    path('about/', about, name='about'),
 
     # View for user's scan history
     path('results/<int:scan_id>/', results, name='results'),

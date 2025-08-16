@@ -2,11 +2,14 @@ from django.shortcuts import render, redirect
 from django.views import View
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count
+from django.utils import timezone
+from django.contrib import messages
+from urllib.parse import urlparse
 from .forms import WebsiteForm, RegisterForm, LoginForm, UserUpdateForm, ProfileUpdateForm
 from .models import ScanResult, Profile
 from .utils import scan_website
-from urllib.parse import urlparse
-from django.contrib import messages
+
 
 def home(request):
     """Home view with scan form"""
@@ -33,7 +36,10 @@ def home(request):
                     url=url,
                     cms=scan_data['cms'],
                     theme=scan_data['theme'],
-                    plugins=scan_data['plugins']  # Directly assign list
+                    plugins=scan_data['plugins'],  # Directly assign list
+
+                    # Add user if authenticated
+                    user=request.user if request.user.is_authenticated else None
                 )
                 result.save()
                 return redirect('results', scan_id=result.id)
@@ -167,3 +173,44 @@ def profile(request):
     }
 
     return render(request, 'registration/profile.html', context)
+
+
+def about(request):
+    """
+    Renders a dynamic About page with statistics and insights.
+    Features:
+    - Real-time scan statistics
+    - Popular CMS detection trends
+    - Recent scan highlights
+    - Team commitment metrics
+    """
+    # Calculate Real-time statistics
+    total_scans = ScanResult.objects.count()
+    distinct_themes = ScanResult.objects.exclude(theme__exact='').values('theme').distinct().count()
+
+    # Get most popular CMS platforms (top 3)
+    popular_cms = (
+        ScanResult.objects
+        .exclude(cms__exact='')
+        .values('cms')
+        .annotate(total=Count('cms'))
+        .order_by('-total')[:3]
+    )
+
+    # Get recent scan highlights(last 5 scans) using 'timestamp' field
+    recent_scans =ScanResult.objects.select_related('user').order_by('-timestamp')[:24]
+
+    # Calculate accuracy rate (placeholder - would be real data in production)
+    accuracy_rate = 95 # This would come from actual accuracy measurements
+
+    # Prepare data for rendering
+    context = {
+        'total_scans': total_scans,
+        'distinct_themes': distinct_themes,
+        'popular_cms': popular_cms,
+        'recent_scans': recent_scans,
+        'accuracy_rate': accuracy_rate,
+        'current_year': timezone.now().year,
+    }
+
+    return render(request, 'detector/about.html', context)

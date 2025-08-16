@@ -1,0 +1,220 @@
+{% extends 'detector/base.html' %}
+
+{% load static %}
+
+{% block extra_css %}
+    <!-- Link to dedicated About page CSS -->
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="about-hero bg-gradient py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">About Theme Detector</h1>
+            <p class="lead mb-3">Discover the technology behind websites with our powerful detection engine</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- First Column -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="mission-illustration">
+                        <img src="{% static 'img/favicon.png' %}" alt="Technology Detection" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+
+                <!-- Second Column -->
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">Our Mission</h2>
+                    <p class="lead">
+                        Theme Detector was created to help developers, designers, and digital marketers uncover the underlying technologies powering websites.
+                    </p>
+                    <p>
+                        We believe in transparency and education - understanding the tools behind successful websites helps the community learn and grow. Our detection engine analyzes websites to reveal CMS platforms, Themes, Plugins, and frameworks with industry-leading accuracy.
+                    </p>
+
+                    <!-- Popular CMS Platforms -->
+                    <div class="cms-platforms mt-4">
+                        <h5 class="mb-3">Top Detected CMS Platforms:</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for cms in popular_cms %}
+                                <span class="badge bg-primary py-2 px-3">
+                                    <i class="bi bi-box me-1"></i>
+                                    {{ cms.cms }} ({{ cms.total }})
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works bg-light py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Detection Technology</h2>
+                <p class="text-muted">Advanced methods for accurate technology identification</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Detection Method 1 -->
+                <div class="col-md-6">
+                    <div class="method-card p-4 h-100 shadow-sm">
+                        <div class="method-icon mb-3">
+                            <i class="bi bi-code-slash display-4 text-primary"></i>
+                        </div>
+                        <h3 class="h3 fw-bold">HTML Signature Analysis</h3>
+                        <p>
+                            Our engine scans HTML markup for unique Signatures, meta tags and code patterns that identify CMS platforms and themes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detection Method 2 -->
+                <div class="col-md-6">
+                    <div class="method-card p-4 h-100 shadow-sm">
+                        <div class="method-icon mb-3">
+                            <i class="bi bi-folder-symlink display-4 text-primary"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Asset Fingerprinting</h3>
+                        <p>
+                            We anayze CSS, JavaScript, and image file paths to detect theme and plugin footprints with version-specific identifiers. 
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detection Method 3 -->
+                <div class="col-md-6">
+                    <div class="method-card p-4 h-100 shadow-sm">
+                        <div class="method-icon mb-3">
+                            <i class="bi bi-database display-4 text-primary"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Database Comparison</h3>
+                        <p>
+                            Detected patterns are compared against our continuously updated database of 10,000+ themes and plugins.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Detection Method 4 -->
+                <div class="col-md-6">
+                    <div class="method-card p-4 h-100 shadow-sm">
+                        <div class="method-icon mb-3">
+                            <i class="bi bi-graph-up display-4 text-primary"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Machine Learning</h3>
+                        <p>
+                            Our ML models improve detection accuracy by learning from millions of analyzed websites over time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Scans -->
+    <section class="recent-scans py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Recently Detected Themes</h2>
+                <p class="text-muted">Examples from our latest scans</p>
+            </div>
+
+            <div class="row g-4">
+                {% for scan in recent_scans %}
+                    <div class="col-md-4">
+                        <div class="scan-card p-4 h-100 shadow-sm">
+                            <div class="scan-meta d-flex justify-content-between mb-3">
+                                <span class="badge bg-info">{{ scan.cms|default:"CMS" }}</span>
+                                <small class="text-muted">{{ scan.timestamp|timesince }} ago</small>
+                            </div>
+                            <h3 class="h5 fw-bold mb-3">{{ scan.theme|default:"Unknown Theme" }}</h3>
+                            <p class="mb-1"><strong>Website:</strong> {{ scan.url|truncatechars:30 }}</p>
+                            
+                            <!-- Safely handle user reference -->
+                            {% if scan.user %}
+                                <p class="mb-0"><strong>Scanned by:</strong> {{ scan.user.username }}</p>
+                            {% else %}
+                                <p class="mb-0"><strong>Scanned by:</strong> Guest user</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <p class="text-muted">No recent scans available</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Commitment</h2>
+                <p class="text-muted">What sets Theme Detector apart</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Commitment 1 -->
+                <div class="col-md-4">
+                    <div class="commitment-card text-center p-4 h-100">
+                        <div class="commitment-icon mb-3">
+                            <i class="bi bi-shield-check display-4 text-success"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Privacy First</h3>
+                        <p>
+                            We never store personal data or website content. Scans are performed securely and anonymously.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Commitment 2 -->
+                <div class="col-md-4">
+                    <div class="commitment-card text-center p-4 h-100">
+                        <div class="commitment-icon mb-3">
+                            <i class="bi bi-arrow-repeat display-4 text-success"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Continuous Updates</h3>
+                        <p>
+                            Our detection database is updated daily with new themes,plugins and CMS versions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Commitment 3 -->
+                <div class="col-md-4">
+                    <div class="commitment-card text-center p-4 h-100">
+                        <div class="commitment-icon mb-3">
+                            <i class="bi bi-lightning display-4 text-success"></i>
+                        </div>
+                        <h3 class="h5 fw-bold">Lightning Fast</h3>
+                        <p>
+                            Get comprehensive technology reports in seconds with our optimized scanning engine.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta bg-primary text-white py-5">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Discover Website Technologies?</h2>
+            <p class="lead mb-4">Scan any website with our powerful detection engine</p>
+
+            <a href="{% url 'home' %}" class="btn btn-light btn-lg">
+                <i class="bi bi-search me-2"></i>
+                Start Scanning Now
+            </a>
+        </div>
+    </section>
+{% endblock content %}

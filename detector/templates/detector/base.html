@@ -9,17 +9,13 @@
         <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        <!-- Font Awesome Icons (CDN) -->
-        <link rel="stylesheet" 
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
-            integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
-            crossorigin="anonymous" 
-            referrerpolicy="no-referrer" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
         <!-- Custom CSS -->
         <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
-        <!-- Favicon (optional) -->
+        <!-- Favicon (Optional) -->
         <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
     </head>
 
@@ -27,55 +23,69 @@
         <!-- Navigation Bar -->
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
             <div class="container">
-                <!-- Brand Logo -->
+                <!-- Brand Logo-->
                 <a class="navbar-brand fw-bold" href="{% url 'home' %}">
-                    <i class="bi bi-palette me-2"></i>ThemeDetector
+                    <i class="bi bi-palette me-2"></i>
+                    ThemeDetector
                 </a>
 
-                <!-- Mobile Toggle Button -->
+                <!-- Mobile Menu Toggle Button -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <!-- Navigation Links -->
                 <div class="collapse navbar-collapse" id="mainNav">
+                    <!-- Left-aligned navigation items -->
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" href="{% url 'home' %}">Home</a>
+                            <a class="nav-link" href="{% url 'home' %}">Home</a>
                         </li>
-                        
-                        <!-- Add user authentication links -->
-                        {% if user.is_authenticated %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'profile' %}">
-                                    <i class="fas fa-user-astronaut"></i> Profile
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'logout' %}">
-                                    <i class="fas fa-sign-out-alt"></i> Logout
-                                </a>
-                            </li>
-                        {% else %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'login' %}">
-                                    <i class="fas fa-sign-in-alt"></i> Login
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'register' %}">
-                                    <i class="fas fa-user-plus"></i> Register
-                                </a>
-                            </li>
-                        {% endif %}
+                        <!-- New About Link added next to Home -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}">About</a>
+                        </li>
                     </ul>
 
-                    <!-- Right-aligned items -->
-                    <div class="d-flex">
-                        <a href="#" class="btn btn-outline-light me-2">API</a>
-                        <a href="#" class="btn btn-warning">Donate</a>
+                    <!-- Right-aligned navigation items -->
+                    <div class="d-flex align-items-center">
+                        <!-- Authentication links moved to the rights -->
+                        <ul class="navbar-nav">
+                            {% if user.is_authenticated %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'profile' %}">
+                                        <i class="fas fa-user-astronaut me-1"></i>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'logout' %}">
+                                        <i class="fas fa-sign-out-alt me-1"></i>
+                                        Logout
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'login' %}">
+                                        <i class="fas fa-sign-in-alt me-1"></i>
+                                        Login
+                                    </a>
+                                </li>
+                                
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'register' %}">
+                                        <i class="fas fa-user-plus me-1"></i>
+                                        Register
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+
+                        <!-- Additional right-aligned buttons -->
+                        <div class="ms-3">
+                            <a href="#" class="btn btn-outline-light me-2">API</a>
+                            <a href="#" class="btn btn-warning">Donate</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -84,11 +94,11 @@
         <!-- Main Content Container -->
         <main class="flex-grow-1 py-4">
             <div class="container my-4">
-                {% block content %}{% endblock %}
+                {% block content %}{% endblock content %}
             </div>
         </main>
 
-        <!-- Footer -->
+        <!-- Footer Section -->
         <footer class="bg-dark text-white py-4 mt-auto">
             <div class="container">
                 <div class="row">
@@ -96,7 +106,7 @@
                     <div class="col-md-4 mb-4 mb-md-0">
                         <h5>ThemeDetector</h5>
                         <p class="small">
-                            Detect WordPress themes and plugins with our advanced scanning technology.
+                            Detect WordPress Theme and Plugins with our advanced scanning technology.
                         </p>
                     </div>
 
@@ -105,7 +115,9 @@
                         <h5>Quick Links</h5>
                         <ul class="list-unstyled">
                             <li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
-
+                            
+                            <li><a href="{% url 'about' %}" class="text-white text-decoration-none">About</a></li>
+                            
                             <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
 
                             <li><a href="#" class="text-white text-decoration-none">Privacy Policy</a></li>
@@ -122,6 +134,7 @@
                         </ul>
                     </div>
 
+
                     <!-- Contact / Newsletter -->
                     <div class="col-md-4">
                         <h5>Stay Updated</h5>
@@ -136,9 +149,11 @@
                             <a href="#" class="text-white me-2">
                                 <i class="bi bi-twitter"></i>
                             </a>
+                            
                             <a href="#" class="text-white me-2">
                                 <i class="bi bi-github"></i>
                             </a>
+
                             <a href="#" class="text-white me-2">
                                 <i class="bi bi-discord"></i>
                             </a>
@@ -163,8 +178,8 @@
                 </div>
             </div>
         </footer>
-        
-        <!-- Bootstrap JS Bundle -->
+
+        <!-- Bootstrap JS BUndle -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- Bootstrap Icons -->
@@ -172,7 +187,6 @@
 
         <!-- Custom JS (optional) -->
         <script src="{% static 'js/main.js' %}" defer></script>
-
-
+        
     </body>
 </html>

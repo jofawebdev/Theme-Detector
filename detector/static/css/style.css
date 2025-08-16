@@ -16,6 +16,16 @@ body {
     letter-spacing: -0.5px;
 }
 
+/* Navigation item spacing */
+.navbar-nav .nav-item {
+    margin: 0 0.25rem;
+}
+
+/* Right-aligned nav items container */
+.navbar .d-flex {
+    gap: 0.75rem;
+}
+
 /* Main content area */
 main {
     padding-top: 2rem;
@@ -65,6 +75,20 @@ footer a:hover {
 }
 
 /* Responsive adjustments */
+@media (max-width: 992px) {
+    /* Stack right-aligned items vertically on mobile */
+    .navbar .d-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Add spacing between nav items on mobile */
+    .navbar-nav .nav-item {
+        margin: 0.25rem 0;
+    }
+}
+
 @media (max-width: 768px) {
     .navbar-brand {
         font-size: 1.25rem;
